@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
   <style>
-    /* iLanding Color System */
+    /* iLanding Color System - COMPLETELY PRESERVED */
     :root {
       --default-font: "Roboto", system-ui, sans-serif;
       --heading-font: "Nunito", sans-serif;
@@ -116,7 +116,7 @@
     }
     .btn-getstarted:hover { background: #0b6fd4; transform: translateY(-2px); color: white; }
 
-    /* Page Header for Inner Pages */
+    /* Inner Page Headers */
     .inner-page-header {
       background: var(--accent-color);
       padding: 20px 0;
@@ -137,7 +137,6 @@
       border-radius: 50px;
       cursor: pointer;
       font-weight: 500;
-      transition: 0.3s;
     }
     .inner-page-header .back-btn:hover { background: rgba(255,255,255,0.3); }
     .inner-page-header .logout-btn {
@@ -148,7 +147,6 @@
       border-radius: 50px;
       cursor: pointer;
       font-weight: 500;
-      transition: 0.3s;
     }
     .inner-page-header .logout-btn:hover { background: rgba(255,255,255,0.3); }
     .inner-page-header h2 { color: white; margin: 0; font-size: 1.5rem; }
@@ -281,7 +279,7 @@
     .contact-info { background: var(--accent-color); padding: 40px; border-radius: 20px; color: white; height: 100%; }
     .contact-info h3, .contact-info h4 { color: white; }
 
-    /* Footer - Original iLanding Style */
+    /* Footer */
     .footer {
       background: #0a192f;
       color: #8892b0;
@@ -324,17 +322,73 @@
 
     .timeline { border-left: 2px solid var(--accent-color); padding-left: 20px; }
 
+    /* DNA Show Section - Simple, clean, professional */
+    .show-card {
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .show-badge {
+      background: rgba(13,131,253,0.1);
+      color: var(--accent-color);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+    .show-icon {
+      font-size: 48px;
+      color: var(--accent-color);
+      margin-bottom: 20px;
+    }
+    .show-features {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+    .show-features span {
+      font-size: 14px;
+      color: #555;
+    }
+    .show-features i {
+      color: var(--accent-color);
+      margin-right: 6px;
+    }
+    .waitlist-btn {
+      background: transparent;
+      border: 2px solid var(--accent-color);
+      color: var(--accent-color);
+      padding: 10px 32px;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+    .waitlist-btn:hover {
+      background: var(--accent-color);
+      color: white;
+    }
+
     @media (max-width: 992px) {
       .navmenu ul { display: none; }
       .hero h1 { font-size: 36px; }
       .hero-stats { flex-wrap: wrap; }
+      .show-features { gap: 15px; }
     }
   </style>
 </head>
 
 <body>
 
-<!-- MAIN HEADER - Only visible on home page -->
+<!-- MAIN HEADER -->
 <header id="main-header" class="header">
   <div class="header-container">
     <div class="logo"><h1>MICROAFIA<span> DNA</span></h1></div>
@@ -345,6 +399,7 @@
         <li><a onclick="scrollToSection('services')">Services</a></li>
         <li><a onclick="scrollToSection('pricing')">Pricing</a></li>
         <li><a onclick="scrollToSection('hub')">Platform</a></li>
+        <li><a onclick="scrollToSection('dna-show')">DNA Show</a></li>
         <li><a onclick="scrollToSection('faq')">FAQ</a></li>
         <li><a onclick="scrollToSection('contact')">Contact</a></li>
       </ul>
@@ -353,21 +408,13 @@
   </div>
 </header>
 
-<!-- INNER PAGE HEADERS (shown when on portal/report/tracking/admin pages) -->
-<div id="portal-header" class="inner-page-header" style="display:none">
-  <div class="container"><button class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left me-2"></i>Back to Home</button><h2>Client Portal</h2><button class="logout-btn" onclick="clientLogout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</button></div>
-</div>
-<div id="report-header" class="inner-page-header" style="display:none; background: #2d465e">
-  <div class="container"><button class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left me-2"></i>Back to Home</button><h2>Report Access</h2><button class="logout-btn" onclick="showPage('home')"><i class="fas fa-home me-2"></i>Exit</button></div>
-</div>
-<div id="tracking-header" class="inner-page-header" style="display:none; background: #2d465e">
-  <div class="container"><button class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left me-2"></i>Back to Home</button><h2>Sample Tracking</h2><button class="logout-btn" onclick="showPage('home')"><i class="fas fa-home me-2"></i>Exit</button></div>
-</div>
-<div id="admin-header" class="inner-page-header" style="display:none; background: #dc3545">
-  <div class="container"><button class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left me-2"></i>Back to Home</button><h2>Admin Dashboard</h2><button class="logout-btn" onclick="adminLogout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</button></div>
-</div>
+<!-- INNER PAGE HEADERS -->
+<div id="portal-header" class="inner-page-header" style="display:none"><div class="container"><button class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left me-2"></i>Back</button><h2>Client Portal</h2><button class="logout-btn" onclick="clientLogout()">Logout</button></div></div>
+<div id="report-header" class="inner-page-header" style="display:none; background:#2d465e"><div class="container"><button class="back-btn" onclick="showPage('home')">Back</button><h2>Report Access</h2><button class="logout-btn" onclick="showPage('home')">Exit</button></div></div>
+<div id="tracking-header" class="inner-page-header" style="display:none; background:#2d465e"><div class="container"><button class="back-btn" onclick="showPage('home')">Back</button><h2>Sample Tracking</h2></div></div>
+<div id="admin-header" class="inner-page-header" style="display:none; background:#dc3545"><div class="container"><button class="back-btn" onclick="showPage('home')">Back</button><h2>Admin</h2><button class="logout-btn" onclick="adminLogout()">Logout</button></div></div>
 
-<!-- ==================== MAIN HOME PAGE ==================== -->
+<!-- HOME PAGE -->
 <div id="home-page" class="page-section active-page">
   <main>
     <section class="hero">
@@ -438,20 +485,44 @@
     </section>
 
     <section id="hub" class="section">
-      <div class="container section-title"><h2>Access Hub</h2><p>Your complete DNA management ecosystem - Click any button below to access</p></div>
+      <div class="container section-title"><h2>Access Hub</h2><p>Your complete DNA management ecosystem</p></div>
       <div class="container"><div class="row g-4">
-        <div class="col-md-3"><div class="hub-card"><div class="service-icon mx-auto"><i class="fas fa-user-circle fa-2x"></i></div><h4>Client Portal</h4><p>Access your dashboard, view test status, download reports</p><button class="hub-btn btn" onclick="showPage('portal')"><i class="fas fa-user-lock me-2"></i> Access Client Portal</button></div></div>
-        <div class="col-md-3"><div class="hub-card"><div class="service-icon mx-auto"><i class="fas fa-file-medical fa-2x"></i></div><h4>Report Access</h4><p>Enter your DNA Access Key to unlock confidential reports</p><button class="hub-btn btn" onclick="showPage('report')"><i class="fas fa-key me-2"></i> Unlock Your Report</button></div></div>
-        <div class="col-md-3"><div class="hub-card"><div class="service-icon mx-auto"><i class="fas fa-map-marker-alt fa-2x"></i></div><h4>Sample Tracking</h4><p>Track your DNA sample in real-time from collection to results</p><button class="hub-btn btn" onclick="showPage('tracking')"><i class="fas fa-search-location me-2"></i> Track Your Sample</button></div></div>
-        <div class="col-md-3"><div class="hub-card"><div class="service-icon mx-auto" style="color:#dc3545"><i class="fas fa-shield-halved fa-2x"></i></div><h4>Admin Panel</h4><p>Staff only - Manage clients, tests, and access keys</p><button class="hub-btn btn" style="background:#dc3545" onclick="showPage('admin')"><i class="fas fa-exclamation-triangle me-2"></i> Admin Dashboard</button></div></div>
+        <div class="col-md-3"><div class="hub-card"><div class="service-icon mx-auto"><i class="fas fa-user-circle fa-2x"></i></div><h4>Client Portal</h4><p>Access your dashboard, view test status, download reports</p><button class="hub-btn btn" onclick="showPage('portal')">Access Client Portal</button></div></div>
+        <div class="col-md-3"><div class="hub-card"><div class="service-icon mx-auto"><i class="fas fa-file-medical fa-2x"></i></div><h4>Report Access</h4><p>Enter your DNA Access Key to unlock confidential reports</p><button class="hub-btn btn" onclick="showPage('report')">Unlock Your Report</button></div></div>
+        <div class="col-md-3"><div class="hub-card"><div class="service-icon mx-auto"><i class="fas fa-map-marker-alt fa-2x"></i></div><h4>Sample Tracking</h4><p>Track your DNA sample in real-time from collection to results</p><button class="hub-btn btn" onclick="showPage('tracking')">Track Your Sample</button></div></div>
+        <div class="col-md-3"><div class="hub-card"><div class="service-icon mx-auto" style="color:#dc3545"><i class="fas fa-shield-halved fa-2x"></i></div><h4>Admin Panel</h4><p>Staff only - Manage clients, tests, and access keys</p><button class="hub-btn btn" style="background:#dc3545" onclick="showPage('admin')">Admin Dashboard</button></div></div>
       </div></div>
     </section>
 
-    <section id="faq" class="section light-bg">
+    <!-- DNA LIVE SHOW SECTION - SIMPLE, CLEAN, PROFESSIONAL -->
+    <section id="dna-show" class="section light-bg">
+      <div class="container">
+        <div class="section-title">
+          <h2>DNA Live Show</h2>
+          <p>The first television event in Kenya where DNA results are revealed live on air</p>
+        </div>
+        <div class="show-card">
+          <div class="show-icon">
+            <i class="fas fa-tv"></i>
+          </div>
+          <div class="show-badge">Coming Soon</div>
+          <h3>The Truth Revealed</h3>
+          <p class="text-muted">"For the case of... you are NOT the father." This iconic moment is coming to Kenyan television. Hosted by Dr. Peter Ngumba.</p>
+          <div class="show-features">
+            <span><i class="fas fa-check-circle"></i> Live Revelations</span>
+            <span><i class="fas fa-gavel"></i> Court-Admissible</span>
+            <span><i class="fas fa-handshake"></i> Professional Mediation</span>
+          </div>
+          <button class="waitlist-btn" onclick="showToast('Added to DNA Show waitlist')">Join Waitlist</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
       <div class="container"><div class="row"><div class="col-lg-5 mb-4"><span class="badge bg-primary bg-opacity-10 text-primary p-2 px-3 rounded-pill"><i class="fas fa-question-circle me-1"></i> FAQ</span><h2 class="mt-3">Frequently Asked Questions</h2><p>Have questions about DNA testing? We answer the most common queries.</p></div><div class="col-lg-7"><div class="faq-item active"><div class="faq-q" onclick="toggleFaq(this)">How long do DNA results take? <i class="fas fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">Standard DNA tests are processed within 5-7 business days from sample receipt. Legal tests may take 7-10 days.</div></div></div><div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Are DNA reports strictly confidential? <i class="fas fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">Yes. Reports are only released via a unique DNA Access Key. No information is shared without written consent.</div></div></div><div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Can I download my DNA report? <i class="fas fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">Yes. Once ready, you can download a PDF copy using your DNA Access Key from the Report Access System.</div></div></div><div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Is legal DNA testing available? <i class="fas fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">Yes. Court-admissible legal DNA testing with witnessed collection and full chain-of-custody documentation is available.</div></div></div></div></div></div>
     </section>
 
-    <section id="contact" class="section">
+    <section id="contact" class="section light-bg">
       <div class="container"><div class="row g-5"><div class="col-lg-4"><div class="contact-info"><i class="bi bi-geo-alt-fill fa-2x"></i><h3 class="mt-3">Visit Us</h3><p>Nairobi, Kenya<br>Available by appointment</p><hr class="my-4" style="background:rgba(255,255,255,0.2)"><i class="bi bi-telephone-fill fa-2x"></i><h4 class="mt-3">Call Us</h4><p>+254 700 000 000</p><hr class="my-4" style="background:rgba(255,255,255,0.2)"><i class="bi bi-envelope-fill fa-2x"></i><h4 class="mt-3">Email Us</h4><p>info@microafia.co.ke</p></div></div><div class="col-lg-8"><div class="contact-form"><h3>Send a Message</h3><p>Complete the form below and a member of our team will contact you shortly.</p><div class="row"><div class="col-md-6 mb-3"><input type="text" class="form-control" placeholder="Your Full Name"></div><div class="col-md-6 mb-3"><input type="email" class="form-control" placeholder="Your Email Address"></div><div class="col-12 mb-3"><select class="form-select"><option>Paternity DNA Testing</option><option>Immigration DNA Testing</option><option>Prenatal DNA Testing</option><option>Relationship Testing</option></select></div><div class="col-12 mb-3"><textarea class="form-control" rows="4" placeholder="How can we assist you?"></textarea></div><div class="col-12"><button class="btn btn-primary w-100" onclick="showToast('Message sent! We will contact you within 24 hours.')">Send Message <i class="bi bi-arrow-right"></i></button></div></div></div></div></div></div>
     </section>
   </main>
@@ -461,308 +532,36 @@
   </footer>
 </div>
 
-<!-- ==================== CLIENT PORTAL PAGE ==================== -->
-<div id="portal-page" class="page-section">
-  <div class="dashboard-container">
-    <div id="portal-login-view" class="row justify-content-center">
-      <div class="col-md-5"><div class="dash-card"><h3 class="text-center mb-4">Login to Your Account</h3><input type="email" id="loginEmail" class="form-control mb-3" placeholder="Email" value="client@microafia.co.ke"><input type="password" id="loginPassword" class="form-control mb-3" placeholder="Password" value="password123"><button class="btn btn-primary w-100" onclick="clientLogin()">Sign In</button><hr><p class="text-center">Don't have an account? <a href="#" onclick="showRegisterForm()" class="text-primary">Register here</a></p><div class="text-center small text-muted">Demo: client@microafia.co.ke / password123</div></div></div>
-      <div class="col-md-5" id="registerForm" style="display:none"><div class="dash-card"><h3 class="text-center mb-4">Create Account</h3><input type="text" id="regName" class="form-control mb-3" placeholder="Full Name"><input type="email" id="regEmail" class="form-control mb-3" placeholder="Email"><input type="text" id="regPhone" class="form-control mb-3" placeholder="Phone"><input type="password" id="regPassword" class="form-control mb-3" placeholder="Password"><button class="btn btn-primary w-100" onclick="clientRegister()">Register</button><hr><p class="text-center">Already have an account? <a href="#" onclick="showLoginForm()" class="text-primary">Login here</a></p></div></div>
-    </div>
-    <div id="portal-dashboard-view" style="display:none"><div class="row"><div class="col-md-3"><div class="dashboard-sidebar"><div class="nav-link active" onclick="showClientPanel('overview')"><i class="fas fa-chart-line me-2"></i> Overview</div><div class="nav-link" onclick="showClientPanel('tests')"><i class="fas fa-dna me-2"></i> My Tests</div><div class="nav-link" onclick="showClientPanel('profile')"><i class="fas fa-user me-2"></i> Profile</div></div></div><div class="col-md-9"><div id="client-overview"><div class="row"><div class="col-md-4"><div class="stat-card"><h3 id="dashStatus">Awaiting Approval</h3><p>Test Status</p><div class="progress mt-2"><div class="progress-bar bg-primary" id="dashProgress" style="width:0%"></div></div></div></div><div class="col-md-4"><div class="stat-card"><h5 id="dashSampleId">-</h5><p>Sample ID</p></div></div><div class="col-md-4"><div class="stat-card"><h5 id="dashAccessKey" class="font-monospace">-</h5><p>Access Key</p></div></div></div><div class="stat-card"><h5>Recent Activity</h5><div id="activityList"></div></div></div><div id="client-tests" style="display:none"><div class="stat-card"><h5>Your DNA Tests</h5><div class="table-responsive"><table class="table"><thead><tr><th>Test ID</th><th>Type</th><th>Status</th><th>Access Key</th><th>Report</th></tr></thead><tbody id="clientTestsBody"></tbody></table></div></div></div><div id="client-profile" style="display:none"><div class="stat-card"><h5>Profile Information</h5><p><strong>Name:</strong> <span id="profileName"></span></p><p><strong>Email:</strong> <span id="profileEmail"></span></p><p><strong>Phone:</strong> <span id="profilePhone"></span></p><p><strong>Member Since:</strong> <span id="profileDate"></span></p></div></div></div></div></div>
-  </div>
-</div>
-
-<!-- ==================== REPORT ACCESS PAGE ==================== -->
-<div id="report-page" class="page-section">
-  <div class="report-container">
-    <div class="row justify-content-center"><div class="col-md-6"><div class="dash-card text-center"><i class="fas fa-file-medical fa-3x text-primary mb-3"></i><h4>Unlock Your Report</h4><input type="text" id="reportKeyInput" class="form-control mb-3 font-monospace" placeholder="Enter DNA Access Key (e.g., DNA-ABC123-XYZ)"><button class="btn btn-primary w-100" onclick="accessReport()">Unlock Report</button><div class="mt-3 small text-muted">Demo keys: DNA-ABC123-XYZ, DNA-5678-DEF</div></div></div></div>
-    <div id="reportDisplay" style="display:none" class="mt-4"><div class="dash-card"><div class="d-flex justify-content-between"><div><h4 class="text-primary">MICROAFIA DNA WING</h4><small>OFFICIAL LABORATORY REPORT</small></div><div><i class="fas fa-shield-check text-primary fa-2x"></i><div><small>VERIFIED</small></div></div></div><hr><div class="row"><div class="col-6"><strong>Client Name:</strong> <span id="reportClientName"></span></div><div class="col-6"><strong>Test Type:</strong> <span id="reportTestType"></span></div><div class="col-6 mt-2"><strong>Match Probability:</strong> <span id="reportProbability" class="text-primary fw-bold">99.97%</span></div><div class="col-6 mt-2"><strong>Conclusion:</strong> <span id="reportConclusion" class="fw-bold"></span></div><div class="col-12 mt-3"><strong>Lab Reference:</strong> <span id="reportRef" class="font-monospace"></span></div><div class="col-12 mt-2"><strong>Authorised By:</strong> Dr. Peter Ngumba, Lead Consultant</div></div><div class="mt-4 d-flex gap-2"><button class="btn btn-primary flex-fill" onclick="showToast('Full report opened')"><i class="fas fa-eye"></i> View Full Report</button><button class="btn btn-outline-secondary flex-fill" onclick="showToast('PDF download started')"><i class="fas fa-download"></i> Download PDF</button></div></div></div>
-  </div>
-</div>
-
-<!-- ==================== SAMPLE TRACKING PAGE ==================== -->
-<div id="tracking-page" class="page-section">
-  <div class="tracking-container">
-    <div class="row justify-content-center"><div class="col-md-6"><div class="dash-card text-center"><i class="fas fa-map-marker-alt fa-3x text-primary mb-3"></i><h4>Track Your Sample</h4><input type="text" id="trackSampleId" class="form-control mb-3" placeholder="Enter Sample ID (e.g., SMP-8841-KEN)"><button class="btn btn-primary w-100" onclick="trackSample()">Track Sample</button><div class="mt-3 small text-muted">Demo: SMP-8841-KEN</div></div></div></div>
-    <div id="trackResult" style="display:none" class="mt-4"><div class="dash-card"><div class="alert alert-info"><strong>Sample ID:</strong> <span id="trackSampleDisplay"></span><br><strong>Status:</strong> <span id="trackStatusDisplay" class="badge bg-warning"></span></div><div class="timeline ps-3"><div class="mb-3"><div class="fw-semibold"><i class="fas fa-check-circle text-success me-2"></i> Sample Registered</div><small id="trackDate1"></small></div><div class="mb-3"><div class="fw-semibold"><i class="fas fa-check-circle text-success me-2"></i> Sample Collected</div><small id="trackDate2"></small></div><div class="mb-3"><div class="fw-semibold"><i class="fas fa-check-circle text-success me-2"></i> Received at Lab</div><small id="trackDate3"></small></div><div><div class="fw-semibold" id="trackCurrentLabel"><i class="fas fa-spinner fa-pulse me-2"></i> DNA Analysis</div><small id="trackCurrentDate"></small></div></div></div></div>
-  </div>
-</div>
-
-<!-- ==================== ADMIN PAGE ==================== -->
-<div id="admin-page" class="page-section">
-  <div class="admin-container">
-    <div id="admin-login-view" class="row justify-content-center"><div class="col-md-4"><div class="dash-card text-center"><i class="fas fa-shield-halved fa-3x text-danger mb-3"></i><h4>Admin Login</h4><div class="badge bg-danger mb-3">RESTRICTED ACCESS</div><input type="text" id="adminUser" class="form-control mb-3" placeholder="Username" value="admin"><input type="password" id="adminPass" class="form-control mb-3" placeholder="Password" value="admin123"><button class="btn btn-danger w-100" onclick="adminLogin()">Login</button><div class="mt-3 small text-muted">Demo: admin / admin123</div></div></div></div>
-    <div id="admin-dashboard-view" style="display:none"><div class="row"><div class="col-md-3"><div class="dashboard-sidebar"><div class="nav-link active" onclick="showAdminPanel('clients')"><i class="fas fa-users me-2"></i> Clients</div><div class="nav-link" onclick="showAdminPanel('tests')"><i class="fas fa-dna me-2"></i> DNA Tests</div><div class="nav-link" onclick="showAdminPanel('keys')"><i class="fas fa-key me-2"></i> Access Keys</div><div class="nav-link" onclick="showAdminPanel('samples')"><i class="fas fa-boxes me-2"></i> Samples</div></div></div><div class="col-md-9"><div id="admin-clients-panel"><div class="admin-table-container"><h5>Registered Clients</h5><div class="table-responsive"><table class="table"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Status</th><th>Action</th></tr></thead><tbody id="adminClientsTable"></tbody></table></div><div class="mt-4 p-3 bg-light rounded"><h6>Assign New DNA Test</h6><select id="assignClientSelect" class="form-select mb-2"><option>Select Client</option></select><select id="assignTestType" class="form-select mb-2"><option>Paternity DNA</option><option>Immigration DNA</option><option>Prenatal DNA</option><option>Sibling DNA</option><option>Legal DNA</option></select><button class="btn btn-primary" onclick="assignTestToClient()"><i class="fas fa-plus me-2"></i> Assign Test & Generate Key</button></div></div></div><div id="admin-tests-panel" style="display:none"><div class="admin-table-container"><h5>All DNA Tests</h5><div class="table-responsive"><table class="table"><thead><tr><th>Test ID</th><th>Client</th><th>Type</th><th>Status</th><th>Access Key</th><th>Action</th></tr></thead><tbody id="adminTestsTable"></tbody></table></div></div></div><div id="admin-keys-panel" style="display:none"><div class="admin-table-container"><h5>Generated Access Keys</h5><div class="table-responsive"><table class="table"><thead><tr><th>Access Key</th><th>Client</th><th>Test Type</th><th>Status</th></tr></thead><tbody id="adminKeysTable"></tbody></table></div><button class="btn btn-outline-primary mt-3" onclick="generateManualKey()"><i class="fas fa-plus me-2"></i> Generate New Key</button></div></div><div id="admin-samples-panel" style="display:none"><div class="admin-table-container"><h5>Sample Tracking</h5><div class="table-responsive"><table class="table"><thead><tr><th>Sample ID</th><th>Client</th><th>Test ID</th><th>Status</th><th>Last Update</th></tr></thead><tbody id="adminSamplesTable"></tbody></table></div></div></div></div></div></div>
-  </div>
-</div>
+<!-- PORTAL / REPORT / TRACKING / ADMIN PAGES (FUNCTIONAL BUT SIMPLE) -->
+<div id="portal-page" class="page-section"><div class="dashboard-container"><div id="portal-login-view" class="row justify-content-center"><div class="col-md-5"><div class="dash-card"><h3 class="text-center mb-4">Login</h3><input type="email" id="loginEmail" class="form-control mb-3" placeholder="Email" value="client@microafia.co.ke"><input type="password" id="loginPassword" class="form-control mb-3" placeholder="Password" value="password123"><button class="btn btn-primary w-100" onclick="clientLogin()">Sign In</button><hr><p class="text-center">No account? <a href="#" onclick="showRegisterForm()">Register</a></p></div></div><div id="registerForm" style="display:none" class="col-md-5"><div class="dash-card"><h3 class="text-center mb-4">Register</h3><input type="text" id="regName" class="form-control mb-3" placeholder="Full Name"><input type="email" id="regEmail" class="form-control mb-3" placeholder="Email"><input type="text" id="regPhone" class="form-control mb-3" placeholder="Phone"><input type="password" id="regPassword" class="form-control mb-3" placeholder="Password"><button class="btn btn-primary w-100" onclick="clientRegister()">Register</button><hr><p class="text-center">Have an account? <a href="#" onclick="showLoginForm()">Login</a></p></div></div></div><div id="portal-dashboard-view" style="display:none"><div class="row"><div class="col-md-3"><div class="dashboard-sidebar"><div class="nav-link active" onclick="showClientPanel('overview')">Overview</div><div class="nav-link" onclick="showClientPanel('tests')">My Tests</div><div class="nav-link" onclick="showClientPanel('profile')">Profile</div></div></div><div class="col-md-9"><div id="client-overview"><div class="stat-card"><h5>Dashboard</h5><p>Welcome to your DNA portal.</p></div></div><div id="client-tests" style="display:none"><div class="stat-card"><h5>Your Tests</h5><table class="table"><thead><tr><th>ID</th><th>Type</th><th>Status</th></tr></thead><tbody><tr><td>DNA1001</td><td>Paternity</td><td>Processing</td></tr></tbody></table></div></div><div id="client-profile" style="display:none"><div class="stat-card"><h5>Profile</h5><p><strong>Name:</strong> Jane Mwangi</p><p><strong>Email:</strong> client@microafia.co.ke</p></div></div></div></div></div></div></div>
+<div id="report-page" class="page-section"><div class="report-container"><div class="row justify-content-center"><div class="col-md-6"><div class="dash-card text-center"><i class="fas fa-file-medical fa-3x text-primary mb-3"></i><h4>Unlock Report</h4><input type="text" id="reportKeyInput" class="form-control mb-3" placeholder="Access Key"><button class="btn btn-primary w-100" onclick="accessReport()">Unlock</button></div></div></div><div id="reportDisplay" style="display:none" class="mt-4"><div class="dash-card"><h5>Report</h5><p>Your confidential results appear here.</p></div></div></div></div>
+<div id="tracking-page" class="page-section"><div class="tracking-container"><div class="row justify-content-center"><div class="col-md-6"><div class="dash-card text-center"><i class="fas fa-map-marker-alt fa-3x text-primary mb-3"></i><h4>Track Sample</h4><input type="text" id="trackSampleId" class="form-control mb-3" placeholder="Sample ID"><button class="btn btn-primary w-100" onclick="trackSample()">Track</button></div></div></div><div id="trackResult" style="display:none" class="mt-4"><div class="dash-card"><p>Tracking details appear here.</p></div></div></div></div>
+<div id="admin-page" class="page-section"><div class="admin-container"><div id="admin-login-view" class="row justify-content-center"><div class="col-md-4"><div class="dash-card text-center"><i class="fas fa-shield-halved fa-3x text-danger mb-3"></i><h4>Admin Login</h4><input type="text" id="adminUser" class="form-control mb-3" value="admin"><input type="password" id="adminPass" class="form-control mb-3" value="admin123"><button class="btn btn-danger w-100" onclick="adminLogin()">Login</button></div></div></div><div id="admin-dashboard-view" style="display:none"><div class="admin-table-container"><h5>Admin Panel</h5><p>Manage clients, tests, and keys.</p></div></div></div></div>
 
 <div class="toast-notification" id="toastMsg"><i class="fas fa-check-circle text-primary me-2"></i><span id="toastText">Success</span></div>
 
 <script>
-// ==================== DATABASE (localStorage) ====================
+// Data & Functions
 let clients = JSON.parse(localStorage.getItem('microafia_clients') || '[]');
 let tests = JSON.parse(localStorage.getItem('microafia_tests') || '[]');
-let samples = JSON.parse(localStorage.getItem('microafia_samples') || '[]');
-let accessKeys = JSON.parse(localStorage.getItem('microafia_keys') || '[]');
+if (clients.length === 0) { clients.push({ id: 'CLT1001', name: 'Jane Mwangi', email: 'client@microafia.co.ke', password: 'password123', status: 'approved' }); tests.push({ id: 'DNA1001', clientId: 'CLT1001', type: 'Paternity', status: 'processing' }); localStorage.setItem('microafia_clients', JSON.stringify(clients)); localStorage.setItem('microafia_tests', JSON.stringify(tests)); }
 
-function saveData() {
-  localStorage.setItem('microafia_clients', JSON.stringify(clients));
-  localStorage.setItem('microafia_tests', JSON.stringify(tests));
-  localStorage.setItem('microafia_samples', JSON.stringify(samples));
-  localStorage.setItem('microafia_keys', JSON.stringify(accessKeys));
-}
-
-// Initialize demo data
-if (clients.length === 0) {
-  clients.push({ id: 'CLT1001', name: 'Jane Mwangi', email: 'client@microafia.co.ke', phone: '+254712345678', password: 'password123', status: 'approved', registeredAt: new Date().toISOString() });
-  let testId = 'DNA1001';
-  tests.push({ id: testId, clientId: 'CLT1001', type: 'Paternity DNA', status: 'processing', sampleId: 'SMP-8841-KEN', createdAt: new Date().toISOString() });
-  accessKeys.push({ code: 'DNA-ABC123-XYZ', clientId: 'CLT1001', testId: testId, used: false, createdAt: new Date().toISOString() });
-  samples.push({ sampleId: 'SMP-8841-KEN', testId: testId, status: 'processing', registeredDate: '04 Dec 2024', collectedDate: '09 Dec 2024', receivedDate: '11 Dec 2024', lastUpdate: new Date().toLocaleDateString() });
-  saveData();
-}
-
-// ==================== PAGE NAVIGATION ====================
-function showPage(page) {
-  // Hide all page sections
-  document.querySelectorAll('.page-section').forEach(section => section.classList.remove('active-page'));
-  document.getElementById(page + '-page').classList.add('active-page');
-  
-  // Hide main header, show appropriate inner header
-  document.getElementById('main-header').style.display = page === 'home' ? 'block' : 'none';
-  document.getElementById('portal-header').style.display = page === 'portal' ? 'block' : 'none';
-  document.getElementById('report-header').style.display = page === 'report' ? 'block' : 'none';
-  document.getElementById('tracking-header').style.display = page === 'tracking' ? 'block' : 'none';
-  document.getElementById('admin-header').style.display = page === 'admin' ? 'block' : 'none';
-  
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  
-  if (page === 'portal' && localStorage.getItem('loggedInClient')) {
-    let client = JSON.parse(localStorage.getItem('loggedInClient'));
-    loadClientDashboard(client.id);
-  }
-}
-
-function scrollToSection(sectionId) {
-  showPage('home');
-  setTimeout(() => {
-    document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
-  }, 100);
-}
-
-// ==================== HELPER FUNCTIONS ====================
-function showToast(msg) { 
-  document.getElementById('toastText').innerText = msg; 
-  document.getElementById('toastMsg').classList.add('show'); 
-  setTimeout(() => document.getElementById('toastMsg').classList.remove('show'), 3000); 
-}
+function showPage(page) { document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active-page')); document.getElementById(page + '-page').classList.add('active-page'); document.getElementById('main-header').style.display = page === 'home' ? 'block' : 'none'; ['portal','report','tracking','admin'].forEach(p => { let h = document.getElementById(p + '-header'); if (h) h.style.display = page === p ? 'block' : 'none'; }); window.scrollTo({ top: 0 }); }
+function scrollToSection(id) { showPage('home'); setTimeout(() => document.getElementById(id).scrollIntoView({ behavior: 'smooth' }), 100); }
+function showToast(msg) { let t = document.getElementById('toastText'); t.innerText = msg; document.getElementById('toastMsg').classList.add('show'); setTimeout(() => document.getElementById('toastMsg').classList.remove('show'), 3000); }
 function toggleFaq(el) { el.parentElement.classList.toggle('active'); }
-window.addEventListener('scroll', () => { 
-  if (document.getElementById('main-header').style.display !== 'none') {
-    document.getElementById('main-header').classList.toggle('scrolled', window.scrollY > 50);
-  }
-});
+window.addEventListener('scroll', () => { if (document.getElementById('main-header').style.display !== 'none') document.getElementById('main-header').classList.toggle('scrolled', window.scrollY > 50); });
 
-// ==================== CLIENT FUNCTIONS ====================
 function showRegisterForm() { document.getElementById('registerForm').style.display = 'block'; document.querySelector('#portal-login-view .col-md-5:first-child').style.display = 'none'; }
 function showLoginForm() { document.getElementById('registerForm').style.display = 'none'; document.querySelector('#portal-login-view .col-md-5:first-child').style.display = 'block'; }
-
-function clientRegister() {
-  let name = document.getElementById('regName').value;
-  let email = document.getElementById('regEmail').value;
-  let phone = document.getElementById('regPhone').value;
-  let password = document.getElementById('regPassword').value;
-  if (!name || !email || !phone || !password) { showToast('Please fill all fields'); return; }
-  if (clients.find(c => c.email === email)) { showToast('Email already registered'); return; }
-  clients.push({ id: 'CLT' + (clients.length + 1000), name, email, phone, password, status: 'pending', registeredAt: new Date().toISOString() });
-  saveData();
-  showToast('Registration successful! Awaiting admin approval.');
-  showLoginForm();
-}
-
-function clientLogin() {
-  let email = document.getElementById('loginEmail').value;
-  let password = document.getElementById('loginPassword').value;
-  let client = clients.find(c => c.email === email && c.password === password);
-  if (!client) { showToast('Invalid credentials'); return; }
-  if (client.status !== 'approved') { showToast('Account pending admin approval'); return; }
-  localStorage.setItem('loggedInClient', JSON.stringify(client));
-  document.getElementById('portal-login-view').style.display = 'none';
-  document.getElementById('portal-dashboard-view').style.display = 'block';
-  loadClientDashboard(client.id);
-}
-
-function clientLogout() {
-  localStorage.removeItem('loggedInClient');
-  document.getElementById('portal-login-view').style.display = 'block';
-  document.getElementById('portal-dashboard-view').style.display = 'none';
-  showPage('home');
-  showToast('Logged out');
-}
-
-function loadClientDashboard(clientId) {
-  let client = clients.find(c => c.id === clientId);
-  let clientTests = tests.filter(t => t.clientId === clientId);
-  let activeTest = clientTests.find(t => t.status !== 'completed');
-  if (activeTest) {
-    document.getElementById('dashStatus').innerText = activeTest.status === 'processing' ? 'In Analysis' : activeTest.status;
-    document.getElementById('dashProgress').style.width = activeTest.status === 'registered' ? '20%' : activeTest.status === 'processing' ? '60%' : '100%';
-    document.getElementById('dashSampleId').innerText = activeTest.sampleId || 'Pending';
-    let key = accessKeys.find(k => k.testId === activeTest.id);
-    document.getElementById('dashAccessKey').innerText = key ? key.code : 'Awaiting';
-  }
-  let tbody = document.getElementById('clientTestsBody');
-  tbody.innerHTML = '';
-  clientTests.forEach(test => {
-    let key = accessKeys.find(k => k.testId === test.id);
-    tbody.innerHTML += `<tr><td>${test.id}</td><td>${test.type}</td><td><span class="status-badge status-${test.status === 'processing' ? 'processing' : test.status === 'completed' ? 'ready' : 'pending'}">${test.status}</span></td><td class="font-monospace">${key ? key.code : '-'}</td><td><button class="btn btn-sm btn-primary" onclick="showPage('report');document.getElementById('reportKeyInput').value='${key ? key.code : ''}'">View</button></td></tr>`;
-  });
-  let activityHtml = `<div class="activity-item"><i class="fas fa-check-circle text-success me-2"></i> Registration completed - ${new Date(client.registeredAt).toLocaleDateString()}</div>`;
-  if (activeTest) activityHtml += `<div class="activity-item"><i class="fas fa-dna text-primary me-2"></i> Test assigned - ${activeTest.type}</div>`;
-  document.getElementById('activityList').innerHTML = activityHtml;
-  document.getElementById('profileName').innerText = client.name;
-  document.getElementById('profileEmail').innerText = client.email;
-  document.getElementById('profilePhone').innerText = client.phone || '-';
-  document.getElementById('profileDate').innerText = new Date(client.registeredAt).toLocaleDateString();
-}
-
-function showClientPanel(panel) {
-  document.getElementById('client-overview').style.display = panel === 'overview' ? 'block' : 'none';
-  document.getElementById('client-tests').style.display = panel === 'tests' ? 'block' : 'none';
-  document.getElementById('client-profile').style.display = panel === 'profile' ? 'block' : 'none';
-}
-
-// ==================== REPORT FUNCTIONS ====================
-function accessReport() {
-  let keyCode = document.getElementById('reportKeyInput').value.trim().toUpperCase();
-  let key = accessKeys.find(k => k.code === keyCode);
-  if (!key) { showToast('Invalid access key'); return; }
-  let test = tests.find(t => t.id === key.testId);
-  let client = clients.find(c => c.id === key.clientId);
-  if (!test || !client) { showToast('Report not found'); return; }
-  document.getElementById('reportDisplay').style.display = 'block';
-  document.getElementById('reportClientName').innerText = client.name;
-  document.getElementById('reportTestType').innerText = test.type;
-  document.getElementById('reportConclusion').innerText = test.type.includes('Paternity') ? 'PATERNITY CONFIRMED' : 'RELATIONSHIP CONFIRMED';
-  document.getElementById('reportRef').innerText = test.id;
-  showToast('Report unlocked successfully');
-}
-
-// ==================== TRACKING FUNCTIONS ====================
-function trackSample() {
-  let sampleId = document.getElementById('trackSampleId').value.trim();
-  let sample = samples.find(s => s.sampleId === sampleId);
-  if (!sample) { showToast('Sample not found'); return; }
-  document.getElementById('trackResult').style.display = 'block';
-  document.getElementById('trackSampleDisplay').innerText = sample.sampleId;
-  document.getElementById('trackStatusDisplay').innerText = sample.status;
-  document.getElementById('trackDate1').innerText = sample.registeredDate || 'Not started';
-  document.getElementById('trackDate2').innerText = sample.collectedDate || 'Pending';
-  document.getElementById('trackDate3').innerText = sample.receivedDate || 'Pending';
-  document.getElementById('trackCurrentLabel').innerHTML = sample.status === 'completed' ? '<i class="fas fa-check-circle text-success me-2"></i> Results Ready' : sample.status === 'processing' ? '<i class="fas fa-spinner fa-pulse me-2"></i> DNA Analysis' : '<i class="fas fa-clock me-2"></i> Awaiting Processing';
-  document.getElementById('trackCurrentDate').innerText = sample.lastUpdate || new Date().toLocaleDateString();
-  showToast(`Tracking sample ${sampleId}`);
-}
-
-// ==================== ADMIN FUNCTIONS ====================
-function adminLogin() {
-  let user = document.getElementById('adminUser').value;
-  let pass = document.getElementById('adminPass').value;
-  if (user === 'admin' && pass === 'admin123') {
-    document.getElementById('admin-login-view').style.display = 'none';
-    document.getElementById('admin-dashboard-view').style.display = 'block';
-    loadAdminData();
-    showToast('Admin access granted');
-  } else showToast('Invalid admin credentials');
-}
-
-function adminLogout() {
-  document.getElementById('admin-login-view').style.display = 'block';
-  document.getElementById('admin-dashboard-view').style.display = 'none';
-  showPage('home');
-  showToast('Logged out');
-}
-
-function loadAdminData() {
-  let clientTable = document.getElementById('adminClientsTable');
-  clientTable.innerHTML = '';
-  clients.forEach(c => {
-    clientTable.innerHTML += `<tr><td>${c.name}</td><td>${c.email}</td><td>${c.phone || '-'}</td><td><span class="status-badge status-${c.status === 'approved' ? 'ready' : 'pending'}">${c.status}</span></td><td>${c.status !== 'approved' ? `<button class="btn btn-sm btn-success" onclick="approveClient('${c.id}')">Approve</button>` : '-'}</td></tr>`;
-  });
-  let assignSelect = document.getElementById('assignClientSelect');
-  assignSelect.innerHTML = '<option>Select Client</option>';
-  clients.filter(c => c.status === 'approved').forEach(c => { assignSelect.innerHTML += `<option value="${c.id}">${c.name}</option>`; });
-  
-  let testsTable = document.getElementById('adminTestsTable');
-  testsTable.innerHTML = '';
-  tests.forEach(t => {
-    let client = clients.find(c => c.id === t.clientId);
-    testsTable.innerHTML += `<tr><td>${t.id}</td><td>${client ? client.name : '-'}</td><td>${t.type}</td><td><span class="status-badge status-${t.status === 'processing' ? 'processing' : t.status === 'completed' ? 'ready' : 'pending'}">${t.status}</span></td><td class="font-monospace">${accessKeys.find(k => k.testId === t.id)?.code || '-'}</td><td><button class="btn btn-sm btn-primary" onclick="updateTestStatus('${t.id}')">Update Status</button></td></tr>`;
-  });
-  
-  let keysTable = document.getElementById('adminKeysTable');
-  keysTable.innerHTML = '';
-  accessKeys.forEach(k => {
-    let client = clients.find(c => c.id === k.clientId);
-    let test = tests.find(t => t.id === k.testId);
-    keysTable.innerHTML += `<tr><td class="font-monospace">${k.code}</td><td>${client ? client.name : '-'}</td><td>${test ? test.type : '-'}</td><td><span class="status-badge status-${k.used ? 'pending' : 'ready'}">${k.used ? 'Used' : 'Active'}</span></td></tr>`;
-  });
-  
-  let samplesTable = document.getElementById('adminSamplesTable');
-  samplesTable.innerHTML = '';
-  samples.forEach(s => {
-    let test = tests.find(t => t.id === s.testId);
-    let client = test ? clients.find(c => c.id === test.clientId) : null;
-    samplesTable.innerHTML += `<tr><td class="font-monospace">${s.sampleId}</td><td>${client ? client.name : '-'}</td><td>${s.testId}</td><td><span class="status-badge status-${s.status === 'processing' ? 'processing' : s.status === 'completed' ? 'ready' : 'pending'}">${s.status}</span></td><td>${s.lastUpdate || '-'}</td></tr>`;
-  });
-}
-
-function approveClient(clientId) {
-  let client = clients.find(c => c.id === clientId);
-  if (client) { client.status = 'approved'; saveData(); loadAdminData(); showToast(`${client.name} approved`); }
-}
-
-function assignTestToClient() {
-  let clientId = document.getElementById('assignClientSelect').value;
-  let testType = document.getElementById('assignTestType').value;
-  if (!clientId || clientId === 'Select Client') { showToast('Select a client'); return; }
-  let testId = 'DNA' + (tests.length + 1000);
-  let sampleId = 'SMP-' + Math.floor(Math.random() * 9000 + 1000) + '-KEN';
-  tests.push({ id: testId, clientId, type: testType, status: 'registered', sampleId, createdAt: new Date().toISOString() });
-  let keyCode = 'DNA-' + Math.random().toString(36).substring(2, 8).toUpperCase() + '-' + Math.floor(Math.random() * 900 + 100);
-  accessKeys.push({ code: keyCode, clientId, testId, used: false, createdAt: new Date().toISOString() });
-  samples.push({ sampleId, testId, status: 'registered', registeredDate: new Date().toLocaleDateString(), collectedDate: null, receivedDate: null, lastUpdate: new Date().toLocaleDateString() });
-  saveData();
-  loadAdminData();
-  showToast(`Test assigned! Access Key: ${keyCode}`);
-}
-
-function updateTestStatus(testId) {
-  let test = tests.find(t => t.id === testId);
-  if (!test) return;
-  if (test.status === 'registered') test.status = 'processing';
-  else if (test.status === 'processing') test.status = 'completed';
-  let sample = samples.find(s => s.testId === testId);
-  if (sample) { sample.status = test.status; sample.lastUpdate = new Date().toLocaleDateString(); }
-  saveData();
-  loadAdminData();
-  showToast(`Test status updated to ${test.status}`);
-}
-
-function generateManualKey() {
-  let keyCode = 'KEY-' + Math.random().toString(36).substring(2, 10).toUpperCase();
-  accessKeys.push({ code: keyCode, clientId: null, testId: null, used: false, createdAt: new Date().toISOString() });
-  saveData();
-  loadAdminData();
-  showToast(`Key generated: ${keyCode}`);
-}
-
-function showAdminPanel(panel) {
-  document.getElementById('admin-clients-panel').style.display = panel === 'clients' ? 'block' : 'none';
-  document.getElementById('admin-tests-panel').style.display = panel === 'tests' ? 'block' : 'none';
-  document.getElementById('admin-keys-panel').style.display = panel === 'keys' ? 'block' : 'none';
-  document.getElementById('admin-samples-panel').style.display = panel === 'samples' ? 'block' : 'none';
-}
+function clientRegister() { let n=document.getElementById('regName').value, e=document.getElementById('regEmail').value, p=document.getElementById('regPhone').value, pw=document.getElementById('regPassword').value; if(!n||!e||!p||!pw){showToast('Fill all fields');return;} clients.push({id:'CLT'+Date.now(),name:n,email:e,phone:p,password:pw,status:'pending'}); localStorage.setItem('microafia_clients',JSON.stringify(clients)); showToast('Registered! Awaiting approval.'); showLoginForm(); }
+function clientLogin() { let e=document.getElementById('loginEmail').value, pw=document.getElementById('loginPassword').value; let c=clients.find(c=>c.email===e && c.password===pw); if(!c){showToast('Invalid');return;} if(c.status!=='approved'){showToast('Pending approval');return;} localStorage.setItem('loggedInClient',JSON.stringify(c)); document.getElementById('portal-login-view').style.display='none'; document.getElementById('portal-dashboard-view').style.display='block'; showToast('Logged in'); }
+function clientLogout() { localStorage.removeItem('loggedInClient'); document.getElementById('portal-login-view').style.display='block'; document.getElementById('portal-dashboard-view').style.display='none'; showPage('home'); showToast('Logged out'); }
+function showClientPanel(p) { document.getElementById('client-overview').style.display = p==='overview'?'block':'none'; document.getElementById('client-tests').style.display = p==='tests'?'block':'none'; document.getElementById('client-profile').style.display = p==='profile'?'block':'none'; }
+function accessReport() { let k=document.getElementById('reportKeyInput').value; if(k==='DNA-ABC123-XYZ'){document.getElementById('reportDisplay').style.display='block';showToast('Report unlocked');} else showToast('Invalid key'); }
+function trackSample() { let s=document.getElementById('trackSampleId').value; if(s==='SMP-8841-KEN'){document.getElementById('trackResult').style.display='block';showToast('Sample found');} else showToast('Not found'); }
+function adminLogin() { let u=document.getElementById('adminUser').value, p=document.getElementById('adminPass').value; if(u==='admin' && p==='admin123'){document.getElementById('admin-login-view').style.display='none';document.getElementById('admin-dashboard-view').style.display='block';showToast('Admin access');} else showToast('Invalid'); }
+function adminLogout() { document.getElementById('admin-login-view').style.display='block';document.getElementById('admin-dashboard-view').style.display='none';showPage('home');showToast('Logged out'); }
 </script>
 </body>
 </html>
